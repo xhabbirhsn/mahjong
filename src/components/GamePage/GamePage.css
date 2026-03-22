@@ -1,0 +1,381 @@
+.game-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top bar */
+.game-page__header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 20px;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(12px);
+}
+
+.game-page__score-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  flex: 1;
+  text-align: center;
+}
+
+.game-page__score-label {
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--text3);
+  text-transform: uppercase;
+}
+
+.game-page__score {
+  color: var(--gold2);
+  font-size: 18px;
+  font-weight: 500;
+  font-family: 'Playfair Display', serif;
+  transition: color 0.3s;
+}
+
+.game-page__score--pulse {
+  animation: scorePulse 0.3s ease;
+}
+
+@keyframes scorePulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+.game-page__exit-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: flex-end;
+}
+
+.game-page__reshuffle-counter {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--text3);
+  padding: 0.25rem 0.75rem;
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+
+.game-page__exit-button {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  padding: 8px 16px;
+  background: transparent;
+  color: var(--text3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all var(--transition);
+  text-transform: uppercase;
+}
+
+.game-page__exit-button:hover {
+  color: var(--text2);
+  border-color: var(--border2);
+}
+
+/* Deck strip */
+.game-page__deck-strip {
+  display: flex;
+  gap: 0;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+}
+
+.game-page__deck-stat {
+  flex: 1;
+  padding: 10px 16px;
+  text-align: center;
+  border-right: 1px solid var(--border);
+}
+
+.game-page__deck-stat:last-child {
+  border-right: none;
+}
+
+.game-page__deck-stat-label {
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 3px;
+}
+
+.game-page__deck-stat-value {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text2);
+}
+
+.game-page__deck-stat-value.warn {
+  color: var(--red2);
+}
+
+/* Main game area */
+.game-page__game-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 16px;
+  max-width: 600px;
+  margin: 0 auto;
+  width: 100%;
+  transition: background var(--transition);
+}
+
+.game-page__game-area--win {
+  animation: winFlash 1s ease;
+}
+
+.game-page__game-area--lose {
+  animation: loseShake 0.5s ease;
+}
+
+@keyframes winFlash {
+  0% {
+    background: transparent;
+  }
+  50% {
+    background: rgba(76, 175, 125, 0.15);
+  }
+  100% {
+    background: transparent;
+  }
+}
+
+@keyframes loseShake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20%, 60% {
+    transform: translateX(-8px);
+  }
+  40%, 80% {
+    transform: translateX(8px);
+  }
+}
+
+/* Hand area */
+.game-page__hand-area {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius2);
+  padding: 24px 20px;
+  margin-bottom: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.game-page__hand-area::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(201, 168, 76, 0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.game-page__hand-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 16px;
+}
+
+.game-page__hand {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  min-height: 90px;
+}
+
+.game-page__hand-total {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  justify-content: center;
+}
+
+.game-page__hand-total-label {
+  font-size: 11px;
+  color: var(--text3);
+  letter-spacing: 2px;
+}
+
+.game-page__hand-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+  transition: color 0.3s;
+}
+
+.game-page__hand-value.win {
+  color: var(--jade2);
+}
+
+.game-page__hand-value.lose {
+  color: var(--red2);
+}
+
+/* Result banner */
+.game-page__result-banner {
+  text-align: center;
+  padding: 10px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  margin-top: 12px;
+  animation: fadeUp 0.3s ease;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.game-page__result-banner.visible {
+  opacity: 1;
+}
+
+.game-page__result-banner.win {
+  background: rgba(76, 175, 125, 0.15);
+  color: var(--jade2);
+  border: 1px solid rgba(76, 175, 125, 0.3);
+}
+
+.game-page__result-banner.lose {
+  background: rgba(212, 83, 76, 0.15);
+  color: var(--red2);
+  border: 1px solid rgba(212, 83, 76, 0.3);
+}
+
+/* Bet area */
+.game-page__bet-area {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius2);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.game-page__bet-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.game-page__bet-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.game-page__bet-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 18px 32px;
+  border: none;
+  border-radius: var(--radius2);
+  font-family: 'DM Mono', monospace;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.game-page__bet-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.game-page__bet-button:not(:disabled):hover {
+  transform: translateY(-2px);
+}
+
+.game-page__bet-button:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+.game-page__bet-icon {
+  font-size: 1.5rem;
+}
+
+.game-page__bet-button--higher {
+  background: linear-gradient(135deg, #2d7a4f 0%, var(--jade) 100%);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(76, 175, 125, 0.25);
+}
+
+.game-page__bet-button--higher:not(:disabled):hover {
+  box-shadow: 0 6px 28px rgba(76, 175, 125, 0.4);
+}
+
+.game-page__bet-button--lower {
+  background: linear-gradient(135deg, #7a2d2d 0%, var(--red) 100%);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(212, 83, 76, 0.25);
+}
+
+.game-page__bet-button--lower:not(:disabled):hover {
+  box-shadow: 0 6px 28px rgba(212, 83, 76, 0.4);
+}
+
+.game-page__bet-hint {
+  font-size: 10px;
+  color: var(--text3);
+  text-align: center;
+  margin-top: 10px;
+  letter-spacing: 1px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .game-page__header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .game-page__score-container,
+  .game-page__exit-container {
+    align-items: center;
+  }
+
+  .game-page__hand {
+    gap: 0.5rem;
+  }
+
+  .game-page__bet-controls {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}

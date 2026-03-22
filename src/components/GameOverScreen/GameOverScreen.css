@@ -1,0 +1,127 @@
+.game-over {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 24px;
+}
+
+.game-over__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.85);
+  animation: fadeIn var(--transition) ease-out;
+}
+
+.game-over__modal {
+  position: relative;
+  z-index: 1001;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius2);
+  padding: 3rem;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+  animation: modalSlideIn var(--spring) ease-out;
+  text-align: center;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalSlideIn {
+  from {
+    transform: translateY(-50px) scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.game-over__icon {
+  font-size: 64px;
+  margin-bottom: 20px;
+}
+
+.game-over__title {
+  font-family: 'Playfair Display', serif;
+  font-size: 40px;
+  font-weight: 900;
+  color: var(--gold2);
+  text-align: center;
+  margin: 0 0 6px 0;
+  letter-spacing: -1px;
+}
+
+.game-over__subtitle {
+  font-size: 12px;
+  color: var(--text3);
+  letter-spacing: 2px;
+  margin-bottom: 36px;
+  text-transform: uppercase;
+}
+
+.game-over__content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.game-over__score-container {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius2);
+  padding: 28px;
+  margin-bottom: 28px;
+}
+
+.game-over__score-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 8px;
+}
+
+.game-over__score {
+  font-family: 'Playfair Display', serif;
+  font-size: 56px;
+  font-weight: 900;
+  color: var(--gold2);
+  line-height: 1;
+  animation: scorePopIn 0.5s var(--spring) both;
+}
+
+.game-over__reason {
+  font-size: 12px;
+  color: var(--text3);
+  letter-spacing: 1px;
+  margin-bottom: 24px;
+  padding: 12px;
+  background: var(--bg3);
+  border-radius: var(--radius);
+}
+
+.game-over__buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}

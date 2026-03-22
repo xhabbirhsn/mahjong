@@ -1,0 +1,130 @@
+.leaderboard {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 48px 24px;
+}
+
+.leaderboard__container {
+  max-width: 480px;
+  width: 100%;
+  margin: 0 auto;
+  animation: fadeUp 0.5s ease both;
+}
+
+.leaderboard__title {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--gold2);
+  margin: 0 0 0.5rem 0;
+  text-align: left;
+}
+
+.leaderboard__subtitle {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.875rem;
+  color: var(--text3);
+  text-align: left;
+  margin: 0 0 36px 0;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.leaderboard__empty {
+  text-align: center;
+  padding: 48px;
+  color: var(--text3);
+  font-size: 13px;
+  letter-spacing: 1px;
+  font-family: 'DM Mono', monospace;
+}
+
+.leaderboard__list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.leaderboard__entry {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--surface);
+  padding: 16px 20px;
+  border-radius: var(--radius2);
+  border: 1px solid var(--border);
+  transition: var(--transition);
+  animation: slideInFromLeft 0.5s ease-out forwards;
+  opacity: 0;
+}
+
+.leaderboard__entry:first-child {
+  background: linear-gradient(135deg, rgba(201, 168, 76, 0.12), rgba(201, 168, 76, 0.04));
+  border-color: var(--gold-dim);
+}
+
+@keyframes slideInFromLeft {
+  from {
+    transform: translateX(-30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.leaderboard__rank {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text3);
+  min-width: 32px;
+  text-align: center;
+}
+
+.leaderboard__entry:first-child .leaderboard__rank {
+  color: var(--gold);
+}
+
+.leaderboard__score {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text);
+  flex: 1;
+}
+
+.leaderboard__date {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--text3);
+}
+
+.leaderboard__back-button {
+  width: 100%;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  padding: 0.875rem;
+  background: transparent;
+  color: var(--gold);
+  border: 2px solid var(--gold);
+  border-radius: var(--radius2);
+  cursor: pointer;
+  transition: all var(--transition);
+  text-transform: uppercase;
+}
+
+.leaderboard__back-button:hover {
+  background: rgba(201, 168, 76, 0.1);
+  transform: translateY(-2px);
+}
+
+.leaderboard__back-button:active {
+  transform: translateY(0);
+}

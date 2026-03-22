@@ -1,0 +1,134 @@
+:root {
+  --bg:         #0d0f0e;
+  --bg2:        #141714;
+  --bg3:        #1c201c;
+  --surface:    #222622;
+  --surface2:   #2a2f2a;
+  --border:     #333a33;
+  --border2:    #3f483f;
+  --gold:       #c9a84c;
+  --gold2:      #e8c96a;
+  --gold-dim:   #6b5824;
+  --jade:       #4caf7d;
+  --jade2:      #6dd4a0;
+  --red:        #d4534c;
+  --red2:       #f07068;
+  --blue:       #4c8faf;
+  --blue2:      #6db8d4;
+  --text:       #e8e4dc;
+  --text2:      #a09a90;
+  --text3:      #6b6560;
+  --tile-bg:    #f5f0e4;
+  --tile-shadow: rgba(0,0,0,0.7);
+  --radius:     6px;
+  --radius2:    12px;
+  --radius3:    20px;
+  --transition: 0.22s cubic-bezier(0.4,0,0.2,1);
+  --spring:     0.35s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  font-family: 'DM Mono', monospace;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.6;
+}
+
+code {
+  font-family: 'DM Mono', monospace;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Playfair Display', serif;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-muted {
+  color: var(--text3);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold2);
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--bg);
+}
+
+::-moz-selection {
+  background: var(--gold);
+  color: var(--bg);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scorePopIn {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  80% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@import './styles/buttons.css';
